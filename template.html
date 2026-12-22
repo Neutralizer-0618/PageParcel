@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; font-src data: blob:; form-action 'none'">
+<title>PageParcel · PDF 切分与打包</title>
+<style><!--styles--></style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 32 32"><path d="M2 5.5 14 9v19L2 24.5Z" fill="#224f45"/><path d="m17 9 13-3.5v19L17 28Z" fill="#277962"/><path d="M7 2.7 16 5l9-2.3" fill="none" stroke="#ef8759" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.1"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<nav><div class="wrap bar"><div class="brand"><svg width="34" height="34"><use href="#book"/></svg>PageParcel</div><div class="actions"><span class="badge"><i></i>离线可用</span><button class="ghost" id="helpBtn"><svg class="ic"><use href="#help"/></svg>使用说明</button></div></div></nav>
+<main class="wrap">
+<header>
+<div><div class="kicker">本地文档工具　 /　 01</div><h1>PDF 切分与打包</h1><p>提取文字分卷，或按页拆分原版 PDF。一次下载一个 ZIP。</p></div>
+<svg class="art" viewBox="0 0 270 112" aria-hidden="true">
+<g fill="none" stroke="#82958a" stroke-dasharray="4 5" stroke-width="1.5"><path d="M1 60C56 79 77 5 118 43S158 98 219 78"/></g>
+<g transform="translate(35 20) rotate(-14 25 35)" stroke="#224f45" stroke-width="1.7" stroke-linejoin="round"><path d="M-6 7H44V70H-6Z" fill="#a2cfbc"/><path fill="#fffdf6" d="M0 0H36L50 14V63H0Z"/><path d="M36 0V14H50" fill="#f9b48b"/><path d="M9 24H40M9 32H29M9 40H39M9 48H24" stroke="#6b8578"/></g>
+<path d="M105 54h32m-7-6 7 6-7 6" fill="none" stroke="#256453" stroke-linecap="round" stroke-width="1.8"/>
+<g stroke="#224f45" stroke-width="2" stroke-linejoin="round"><path d="m151 35 52-18 50 17-52 20Z" fill="#fbd7aa"/><path d="m151 35 50 19v48l-50-20Z" fill="#ffa976"/><path d="m201 54 52-20v47l-52 21Z" fill="#e27f54"/><path d="m169 29 13-5 52 17v19l-13 5V46Z" fill="#f9f4dc"/><path d="m159 56 23 9v16l-23-9Z" fill="#fffbe9"/><path d="m165 64 11 4" stroke-width="1.5"/></g>
+<path d="M105 11v14M98 18h14M132 80v8m-4-4h8M250 6v13m-6-7h12" fill="none" stroke="#e58654" stroke-width="2.4" stroke-linecap="round"/></svg>
+</header>
+<div class="workspace">
+<section class="panel intake">
+<div class="title"><h2>选择文档</h2><button id="clear" class="mini" hidden>清空列表</button></div>
+<div id="drop">
+<svg class="folder" viewBox="0 0 100 85" aria-hidden="true"><path d="M8 68V22q0-5 6-5h25l9 10h36q6 0 6 5v36Z" fill="#357361" stroke="#20483b" stroke-width="2"/><g transform="rotate(9 53 39)"><rect x="31" y="6" width="45" height="62" rx="4" fill="#fefdf6" stroke="#214e44" stroke-width="2"/><path d="M40 19h26M40 27h19" stroke="#87ab9a" stroke-width="2"/></g><path d="M7 71 3 40q0-4 5-4h84q5 0 5 5l-5 30q-1 5-6 5H14Q8 76 7 71Z" fill="#a3d8bd" stroke="#214e44" stroke-width="2"/><circle cx="50" cy="56" r="13" fill="#fffef6"/><path d="M50 63V49m-5 5 5-5 5 5" fill="none" stroke="#224f45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<strong>把文件拖到这里</strong>
+<p id="types">PDF、TXT、MD、SRT、ASS · 可多选</p>
+<button id="choose" class="mainbutton"><svg class="ic"><use href="#plus"/></svg><span>选择文件</span></button>
+<button id="demo" class="mini">试用示例文档</button>
+<input type="file" id="files" multiple hidden accept=".pdf,.txt,.md,.srt,.ass">
+</div>
+<div id="queue" hidden></div>
+<div id="info" class="footnote"><svg class="ic"><use href="#lock"/></svg>文件在当前浏览器中处理，无需上传。</div>
+</section>
+<section class="panel options"><h2>导出设置</h2>
+<fieldset id="settings">
+<legend>输出格式</legend>
+<div class="toggle">
+<label><input type="radio" name="mode" value="txt" checked><span>文字 TXT</span></label>
+<label><input type="radio" name="mode" value="pdf"><span>原版 PDF</span></label>
+</div>
+<div id="textOptions">
+<label for="limit">每份文字上限</label>
+<select id="limit"><option value="12">12 KiB　短篇阅读</option><option value="32">32 KiB　长篇阅读</option><option value="128">128 KiB　大分卷</option><option value="960">960 KiB　尽量整本保留</option><option value="0">自定义大小</option></select>
+<div id="customBox" hidden><label for="custom">自定义上限（KiB）</label><input id="custom" type="number" min="1" max="1024" value="64" required></div>
+<p class="hint">优先按章节或场景切分，保留顺序和页码索引。</p>
+<label for="ocr">扫描页识别</label>
+<select id="ocr"><option value="auto">自动识别 · 简中 + 英文</option><option value="off">仅提取现有文字</option><option value="all">全部页面使用 OCR</option></select>
+</div>
+<div id="pdfOptions" hidden>
+<label for="pages">每份 PDF 页数</label>
+<input type="number" id="pages" min="1" max="10000" value="20" required>
+<p class="hint">按页复制原有图文，适合插画、漫画和扫描书。书签、交互表单与签名可能无法保留。</p>
+</div>
+</fieldset>
+<div class="bottom">
+<div id="status" role="status" aria-live="polite">等待添加文件</div>
+<progress value="0" max="1" hidden></progress>
+<button id="start" class="mainbutton" disabled><svg class="ic"><use href="#down"/></svg><span>切分并下载 ZIP</span></button>
+<a id="again" download hidden>再次下载</a><button class="mini" hidden id="cancel">取消处理</button></div>
+</section>
+</div>
+<footer><span>PageParcel　 /　 v1.0</span><span>离线运行 · 不修改原文件</span><button class="mini" id="legal">开源组件</button></footer>
+</main>
+<dialog><div class="title"><h2 id="dialogTitle">使用说明</h2><button class="mini" id="close">关闭 ×</button></div>
+<div id="how">
+<h3>把长文档交给阅读器</h3>
+<p>选择「文字 TXT」导出 UTF-8 分卷，原 PDF 的图片、表格和字体排版不会保留。把每本书的 TEXT 目录分别交给阅读器，按文件编号顺序阅读。index.json 供进度管理使用，页码从 PDF 封面开始计数。选择大分卷时，索引还会列出约每 12 KiB 的建议续读位置。只读某一册时无需导入索引。</p>
+<h3>怎么看扫描件？</h3>
+<p>自动模式会识别没有文字、文字很少或有乱码迹象的页。混合图文页可能漏掉图片里的字，必要时改用「全部页面使用 OCR」。识别简体中文和英文，速度较慢。凡有 OCR、空页或其他疑点，文字放在 REVIEW 目录，页码列在 index.json。请人工检查后再用。页面顺序校验无法保证识别率或多栏对白顺序。</p>
+<h3>保留原版面</h3>
+<p>「原版 PDF」按页数拆分，无需识别文字。加密、受保护或损坏的文件可能无法处理。大书、复杂图像可能耗尽浏览器内存，请尽量分批。下载后先检查 ZIP。原文件与压缩包请自行妥善保存。</p>
+<h3>本地运行</h3>
+<p>保存 HTML 后用新版桌面浏览器打开。程序只在本地运行，不向外部服务发出请求。ZIP 没有加密，包含文件名和提取的正文。浏览器的下载目录、同步或备份由你的设备设置决定。清空列表会释放当前结果，已下载的文件会保留。</p>
+</div>
+<pre id="notices" hidden><!--notices--></pre>
+</dialog>
+<script id="assets" type="application/json"><!--data--></script>
+<script><!--zip--></script>
+<script><!--engine--></script>
+<script><!--app--></script>
+</body>
+</html>
