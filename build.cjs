@@ -31,7 +31,7 @@ for (const mod of ['pdfjs-dist','pdfjs-dist/cmaps','pdfjs-dist/standard_fonts','
 notice.push('Tesseract OCR tessdata chi_sim and eng · https://github.com/tesseract-ocr/tessdata_best · Apache License 2.0 (text above)\nPackaged by @tesseract.js-data/chi_sim and @tesseract.js-data/eng v1.0.0 · MIT, Balearica and contributors · https://github.com/naptha/tessdata');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;');
 let html=read('template.html');
-for (const [k,v] of Object.entries({styles:read('style.css'),notices:esc(notice.join('\n\n')),data:JSON.stringify(data),zip:read(base+'fflate/umd/index.js'),engine:read('engine.js'),app:read('app.js')})){
+for (const [k,v] of Object.entries({styles:read('style.css'),notices:esc(notice.join('\n\n')),data:JSON.stringify(data),zip:read(base+'fflate/umd/index.js'),engine:read('engine.js'),app:['pictures.js','web-book.js','pdf-pics.js','illustrated.js','app.js'].map(read).join('\n;\n')})){
   if(!html.includes('<!--'+k+'-->'))throw Error(k);
   html=html.replace('<!--'+k+'-->',()=>v);
 }

@@ -41,7 +41,7 @@ const Parcel = (() => {
     }
     return result;
   }
-  function makeText(pages, size, isPDF, subtitles=false) {
+  function makeText(pages, size, isPDF, subtitles=false, allowImagesOnly=false) {
     const offsets=[]; let units=0, points=0;
     const whole=pages.join('\n\n');
     for(const [i,s] of pages.entries()) {
@@ -50,8 +50,9 @@ const Parcel = (() => {
       for(const c of s)points++;
       points+=2;
     }
-    if (!whole.trim()) throw Error('没有识别到可读文字。可改选「原版 PDF」保留页面。');
+    if (!whole.trim()&&!allowImagesOnly) throw Error('没有识别到可读文字。可改选「原版 PDF」保留页面。');
     const chunks=split(whole,size,subtitles);
+    if(!chunks.length&&allowImagesOnly)chunks.push({data:encode(''),start:0,end:0,from:0,to:0,cut:'end'});
     const dec=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
     const entries=[],data=[];
     let cursor=0,idx=0;

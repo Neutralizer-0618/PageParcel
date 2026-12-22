@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; font-src data: blob:; form-action 'none'">
-<title>PageParcel · PDF 切分与打包</title>
+<title>PageParcel 2.0 · 离线图文分卷</title>
 <style><!--styles--></style>
 </head>
 <body>
@@ -18,7 +18,7 @@
 <nav><div class="wrap bar"><div class="brand"><svg width="34" height="34"><use href="#book"/></svg>PageParcel</div><div class="actions"><span class="badge"><i></i>离线可用</span><button class="ghost" id="helpBtn"><svg class="ic"><use href="#help"/></svg>使用说明</button></div></div></nav>
 <main class="wrap">
 <header>
-<div><div class="kicker">本地文档工具　 /　 01</div><h1>PDF 切分与打包</h1><p>提取文字分卷，或按页拆分原版 PDF。一次下载一个 ZIP。</p></div>
+<div><div class="kicker">本地文档工具　 /　 2.0</div><h1>网页与 PDF 图文分卷</h1><p>保留正文、图片和它们的对应位置，打包成一个 ZIP。</p></div>
 <svg class="art" viewBox="0 0 270 112" aria-hidden="true">
 <g fill="none" stroke="#82958a" stroke-dasharray="4 5" stroke-width="1.5"><path d="M1 60C56 79 77 5 118 43S158 98 219 78"/></g>
 <g transform="translate(35 20) rotate(-14 25 35)" stroke="#224f45" stroke-width="1.7" stroke-linejoin="round"><path d="M-6 7H44V70H-6Z" fill="#a2cfbc"/><path fill="#fffdf6" d="M0 0H36L50 14V63H0Z"/><path d="M36 0V14H50" fill="#f9b48b"/><path d="M9 24H40M9 32H29M9 40H39M9 48H24" stroke="#6b8578"/></g>
@@ -32,10 +32,10 @@
 <div id="drop">
 <svg class="folder" viewBox="0 0 100 85" aria-hidden="true"><path d="M8 68V22q0-5 6-5h25l9 10h36q6 0 6 5v36Z" fill="#357361" stroke="#20483b" stroke-width="2"/><g transform="rotate(9 53 39)"><rect x="31" y="6" width="45" height="62" rx="4" fill="#fefdf6" stroke="#214e44" stroke-width="2"/><path d="M40 19h26M40 27h19" stroke="#87ab9a" stroke-width="2"/></g><path d="M7 71 3 40q0-4 5-4h84q5 0 5 5l-5 30q-1 5-6 5H14Q8 76 7 71Z" fill="#a3d8bd" stroke="#214e44" stroke-width="2"/><circle cx="50" cy="56" r="13" fill="#fffef6"/><path d="M50 63V49m-5 5 5-5 5 5" fill="none" stroke="#224f45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <strong>把文件拖到这里</strong>
-<p id="types">PDF、TXT、MD、SRT、ASS · 可多选</p>
+<p id="types">SingleFile HTML、PDF、TXT、MD、SRT、ASS · 可多选</p>
 <button id="choose" class="mainbutton"><svg class="ic"><use href="#plus"/></svg><span>选择文件</span></button>
-<button id="demo" class="mini">试用示例文档</button>
-<input type="file" id="files" multiple hidden accept=".pdf,.txt,.md,.srt,.ass">
+<div class="demos"><button id="webdemo" class="mini">试用图文网页</button><span>·</span><button id="demo" class="mini">试用 PDF</button></div>
+<input type="file" id="files" multiple hidden accept=".html,.htm,.pdf,.txt,.md,.srt,.ass">
 </div>
 <div id="queue" hidden></div>
 <div id="info" class="footnote"><svg class="ic"><use href="#lock"/></svg>文件在当前浏览器中处理，无需上传。</div>
@@ -44,17 +44,25 @@
 <fieldset id="settings">
 <legend>输出格式</legend>
 <div class="toggle">
-<label><input type="radio" name="mode" value="txt" checked><span>文字 TXT</span></label>
+<label><input type="radio" name="mode" value="book" checked><span>图文包</span></label>
+<label><input type="radio" name="mode" value="txt"><span>文字 TXT</span></label>
 <label><input type="radio" name="mode" value="pdf"><span>原版 PDF</span></label>
 </div>
 <div id="textOptions">
-<label for="limit">每份文字上限</label>
+<label for="limit">每份 TXT 上限</label>
 <select id="limit"><option value="12">12 KiB　短篇阅读</option><option value="32">32 KiB　长篇阅读</option><option value="128">128 KiB　大分卷</option><option value="960">960 KiB　尽量整本保留</option><option value="0">自定义大小</option></select>
 <div id="customBox" hidden><label for="custom">自定义上限（KiB）</label><input id="custom" type="number" min="1" max="1024" value="64" required></div>
-<p class="hint">优先按章节或场景切分，保留顺序和页码索引。</p>
-<label for="ocr">扫描页识别</label>
-<select id="ocr"><option value="auto">自动识别 · 简中 + 英文</option><option value="off">仅提取现有文字</option><option value="all">全部页面使用 OCR</option></select>
+<p class="hint" id="modeHint">内含 TXT、图文 Markdown、图片、离线阅读页与索引。</p>
+<div id="imageOptions"><label for="minEdge">图片筛选</label>
+<select id="minEdge"><option value="96">过滤小图 · 长边至少 96 px</option><option value="240">保留大图 · 长边至少 240 px</option><option value="0">保留全部尺寸</option></select></div>
+<div id="webOptions">
+<label><input type="checkbox" id="clean" checked>清理网页导航、侧栏和页脚</label>
+<label title="可能含私人路径，仅在需要时勾选"><input type="checkbox" id="source">写入来源网址（去除参数和锚点）</label>
 </div>
+<div id="ocrBox">
+<label for="ocr">PDF 扫描页识别</label>
+<select id="ocr"><option value="auto">自动识别 · 简中 + 英文</option><option value="off">仅提取现有文字</option><option value="all">全部页面使用 OCR</option></select>
+</div></div>
 <div id="pdfOptions" hidden>
 <label for="pages">每份 PDF 页数</label>
 <input type="number" id="pages" min="1" max="10000" value="20" required>
@@ -68,10 +76,16 @@
 <a id="again" download hidden>再次下载</a><button class="mini" hidden id="cancel">取消处理</button></div>
 </section>
 </div>
-<footer><span>PageParcel　 /　 v1.0</span><span>离线运行 · 不修改原文件</span><button class="mini" id="legal">开源组件</button></footer>
+<footer><span>PageParcel　 /　 v2.0</span><span>离线运行 · 不修改原文件</span><button class="mini" id="legal">开源组件</button></footer>
 </main>
 <dialog><div class="title"><h2 id="dialogTitle">使用说明</h2><button class="mini" id="close">关闭 ×</button></div>
+<div id="gallery" hidden></div>
 <div id="how">
+<h3>保存网页和图片</h3>
+<p>先展开折叠内容，滚动到图片加载完成，再用 SingleFile 保存普通单文件 HTML。拖入 .html 或 .htm，选择「图文包」。仅提取嵌在网页里的图片，不会联网补图。外链、解码失败和清理误删都可能导致缺图。侧栏有正文时取消清理。图片过小时可选「保留全部尺寸」。</p>
+<h3>打开图文包</h3>
+<p>完整解压 ZIP，打开 READ.html。点缩略图跳到原文，点正文里的图查看大图。WITH_IMAGES 里的 Markdown 通过相对路径引用 IMAGES，同一张图可以有多处引用。TXT 保留纯文字，index.json 记录图注、前后文与卷内位置。PDF 里的位图另存为 PNG，按原页关联，矢量图和页面布局请查看原版 PDF。</p>
+<p>导出后点文件旁的「查看图文」抽查匹配。来源网址默认不写入，勾选后保留可识别的站点和路径，网址路径、图像元数据和正文仍可能含有个人信息。</p>
 <h3>把长文档交给阅读器</h3>
 <p>选择「文字 TXT」导出 UTF-8 分卷，原 PDF 的图片、表格和字体排版不会保留。把每本书的 TEXT 目录分别交给阅读器，按文件编号顺序阅读。index.json 供进度管理使用，页码从 PDF 封面开始计数。选择大分卷时，索引还会列出约每 12 KiB 的建议续读位置。只读某一册时无需导入索引。</p>
 <h3>怎么看扫描件？</h3>

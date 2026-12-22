@@ -20,3 +20,33 @@ assert.equal(makeText(['a'.repeat(700)+'\n第二章 暮色\n'+'b'.repeat(700)],1
 assert.throws(()=>makeText(['',' '],1024,true));
 assert.ok(!safeName('../../danger.pdf').includes('/'));
 console.log('OK: UTF-8 boundaries, chapter selection, offsets, reconstruction, empty input, filenames.');
+const vm=require('node:vm'),fs=require('node:fs');
+const {pack}=vm.runInNewContext(fs.readFileSync('illustrated.js','utf8')+'\nIllustrated', {Parcel:require('./engine.js'),TextDecoder});
+const pages=['蓝🌻'.repeat(350)+'\n\n','图示','另页'];
+const whole=pages.join('\n\n');
+function packTest(pages,figures,pdf){
+  const data=makeText(pages,1024,pdf,false,true);
+  const meta={title:'<script>test</script>',parts:data.entries},out={};
+  const book={assets:[],files:{'IMAGES/img0001.png':[]},figures,issues:[]};
+  for(const f of figures){f.file='IMAGES/img0001.png';f.image_id='img0001'}
+  pack(data,pages,book,meta,out);
+  assert.ok(!Buffer.from(out['READ.html']).toString().includes('<script>'));
+  for(const f of figures){
+    const part=meta.parts.find(p=>p.file===f.part);
+    assert.ok(part.figure_ids.includes(f.id));
+    assert.equal(f.offset,part.start+f.part_offset);
+    assert.ok(Buffer.from(out[part.markdown]).toString().includes('(../IMAGES/img0001.png)'));
+  }
+  return meta;
+}
+const cut=makeText([whole],1024,false).entries[1].start;
+const html=packTest([whole],[{unit:0},{unit:Array.from(whole).slice(0,cut).join('').length},{unit:whole.length}],false);
+assert.deepEqual(html.figures.map(x=>x.offset),[0,cut,Array.from(whole).length]);
+assert.equal(html.figures[1].part_offset,0);
+assert.equal(html.figures[2].after,'');
+const pdf=packTest(pages,[{page:1},{page:2},{page:3}],true);
+assert.equal(pdf.figures[0].related_parts.length,3);
+assert.equal(pdf.figures[1].after,'图示');
+assert.equal(pdf.figures[2].before,'');
+assert.equal(packTest([''],[{unit:0}],false).figures[0].part_offset,0);
+console.log('OK: inline anchors, page boundaries, image-only imports, Markdown links, escaped reader.');
