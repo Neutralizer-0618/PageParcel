@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+*.pdf
+*.zip
+*.txt
+*.srt
+*.ass
+*.log
+private/
+test-input/
+output/
+.env*
