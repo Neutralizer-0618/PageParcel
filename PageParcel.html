@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; font-src data: blob:; form-action 'none'">
-<title>PageParcel 2.0 · 离线图文分卷</title>
+<title data-zh="PageParcel 2.0 · 离线图文分卷">PageParcel 2.0 · Offline document splitter</title>
 <style>:root{--ink:#193e35;--green:#1b6351;--muted:#61766f;--rule:#dbe3db;--paper:#f7f7f0;--mint:#e4f3e9;--warm:#b64b22}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}[hidden]{display:none!important}button,select,input{font:inherit;color:inherit}button,a,select{cursor:pointer}button{border:0;background:none}button:disabled{cursor:default;opacity:.52}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,.toggle input:focus-visible+span{outline:3px solid #f89362;outline-offset:3px}button,select,input,a{touch-action:manipulation}h1,h2,p{margin:0}.wrap{width:min(1020px,92%);margin:auto}nav{border-bottom:1px solid var(--rule);background:#fefef9}.bar,.actions,.brand,.ghost,.title,header,.mainbutton,.footnote,footer{display:flex;align-items:center;gap:10px}.bar,.title,header{justify-content:space-between}.bar{height:74px}.brand{font:700 25px Georgia,serif;letter-spacing:-1px}.actions{gap:25px}.ghost{font-size:14px;gap:6px;padding:8px 0}.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.badge{display:flex;align-items:center;gap:7px;padding:4px 11px;font-size:12px;color:#1c6651;background:var(--mint);border-radius:20px}i{width:7px;height:7px;border-radius:50%;background:#258c64}header{padding:42px 0 30px}.kicker{color:#a54d26;font-weight:700;letter-spacing:.13em;font-size:12px}h1{font-size:clamp(31px,4vw,41px);letter-spacing:-.035em;line-height:1.3;margin:8px 0}header p,.hint,#drop p,.footnote,#status,footer{color:var(--muted)}.art{width:245px;margin-right:28px}.workspace{display:grid;grid-template-columns:1.47fr 1fr;gap:20px}.panel{padding:27px;background:#fff;border:1px solid var(--rule);box-shadow:0 3px 8px #2a4a3b05;border-radius:20px;min-width:0;display:flex;flex-direction:column}h2{font-size:19px}.mini{font-size:13px;font-weight:500;color:var(--green);padding:2px 0}.mini:hover,.ghost:hover{text-decoration:underline;text-underline-offset:4px}#drop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#f6fbf7;border:1.6px dashed #97bbac;border-radius:13px;margin:19px 0;padding:27px 10px;min-height:305px;text-align:center}#drop.over{border-color:var(--green);background:#e3f5ea}#drop strong{font-size:19px}.folder{width:90px;margin-bottom:6px}#drop p{font-size:13px}.mainbutton{padding:12px 21px;background:var(--green);color:white;justify-content:center;font-weight:600;border-radius:10px;gap:7px}.mainbutton:hover:enabled{background:#124b3e}#choose{margin:14px 0 5px}#choose .ic{width:20px;height:20px}#demo{font-size:13px}.footnote{font-size:13px;gap:7px}.footnote .ic{width:15px}.options h2{margin-bottom:16px}fieldset{border:0;margin:0;padding:0;min-width:0}legend,fieldset label{font-size:14px;font-weight:600;display:block;padding:0;margin:0 0 7px}.toggle{display:grid;grid-template-columns:1fr 1fr;background:#f2f4ef;border:1px solid #e1e7df;border-radius:11px;padding:4px;margin-bottom:17px;gap:3px}.toggle label{margin:0;position:relative;cursor:pointer}.toggle input{position:absolute;opacity:0;pointer-events:none}.toggle span{display:block;padding:8px;border-radius:7px;text-align:center;color:var(--muted)}.toggle input:checked+span{background:white;box-shadow:0 1px 4px #08382d26;color:var(--green)}select,input[type=number]{background:white;border:1px solid #ccd9d1;border-radius:9px;padding:10px 12px;width:100%;font-size:14px;height:44px}#customBox{padding-top:11px}.hint{margin:7px 0 16px;font-size:12.5px}.bottom{margin-top:auto;padding-top:20px;text-align:center}#status{font-size:13px;text-align:left;overflow-wrap:anywhere}#status.bad,.bad{color:#a64322}#start{width:100%;margin-top:9px;height:48px}#start:disabled{background:#63877d;opacity:.66}progress{display:block;width:100%;height:9px;accent-color:var(--green);margin:7px 0}#again,#cancel{font-size:14px;display:inline-block;margin-top:10px;color:var(--green)}footer{font-size:12px;margin:23px 0;justify-content:space-between}footer button.mini{font-size:12px}dialog{width:min(520px,94%);max-height:80vh;padding:26px 28px;border:0;border-radius:18px;color:var(--ink)}dialog::backdrop{background:#122e28a3}dialog .title{position:sticky;top:-26px;background:white;padding:12px 0;border-bottom:1px solid var(--rule)}dialog h3{font-size:16px;margin-bottom:5px}dialog p{font-size:14px;color:#455f55}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 monospace}#drop.compact{flex:none;min-height:90px;flex-direction:row;padding:18px 10px}#drop.compact .folder,#drop.compact #demo,#drop.compact p{display:none}#drop.compact strong{font-size:14px;color:var(--muted);font-weight:400}#drop.compact #choose{margin:0;padding:7px 10px;font-size:13px}#queue{flex:1;overflow-y:auto;max-height:435px;margin:0 0 16px 0}.row{display:flex;gap:11px;border-bottom:1px solid var(--rule);padding:15px 4px;align-items:center}.row b{font-size:11px;border-radius:8px;background:#fbece3;color:#a94522;min-width:42px;text-align:center;padding:10px 4px}.row div{flex:1;min-width:0}.row strong{display:block;font-size:14px;word-break:break-word}.row small{color:var(--muted);display:block;font-size:12.5px;overflow-wrap:anywhere}.row small.bad{color:var(--warm)}.row button{font-size:22px;color:#47655b}.row button:hover{color:#aa3c16}
 @media(max-width:760px){.workspace{grid-template-columns:1fr}.panel{padding:20px}.art{display:none}header{padding:28px 0 22px}.bar{height:64px}.brand{font-size:22px}.actions{gap:12px}.badge{padding:4px 7px}header p{font-size:14px}#drop{min-height:216px;padding:21px 5px}.folder{width:62px}#drop strong{font-size:16px}#choose{margin-top:7px}.workspace{gap:14px}footer span:nth-child(2){display:none}}@media(max-width:420px){.badge{display:none}}
 .toggle{grid-template-columns:repeat(3,minmax(0,1fr))}.toggle span{white-space:nowrap;padding:8px 1px}
@@ -15,6 +15,12 @@ dialog.wide{width:min(765px,94%)}dialog .title{z-index:1;gap:12px}#dialogTitle{o
 #gallery>p{margin:16px 0;color:#46665b}.reference{display:grid;grid-template-columns:130px 1fr;align-items:start;gap:18px;padding:17px 0;border-top:1px solid var(--rule);overflow-wrap:anywhere}.reference img{width:100%;height:120px;object-fit:contain;border-radius:9px;background:#f4f6ef}.reference h3{margin:4px 0;font-weight:600}.reference small{color:#a54d26;font-size:12px}.reference p{font-size:13px}.reference em{display:inline-block;margin:3px 5px;padding:1px 7px;border-radius:4px;color:#14503e;background:var(--mint);font-size:12px;font-style:normal}#gallery .bad{color:var(--warm)}
 @media(max-width:760px){.panel{padding:17px}.toggle span{font-size:13px}dialog{padding:18px}dialog .title{top:-18px}.reference{grid-template-columns:85px 1fr;gap:12px}.reference img{height:90px}.row{gap:6px}.row button.show-book{padding:5px}.row button{padding:3px}.row b{min-width:36px;font-size:10px}}
 @media(min-width:761px) and (max-height:850px){header{padding:19px 0}.bar{height:60px}.art{width:200px}.panel{padding:22px}footer{margin:15px 0}.bottom{padding-top:12px}}
+
+#language{font-weight:600;color:var(--green);border:1px solid var(--rule);border-radius:9px;padding:6px 12px}
+#language:hover{background:var(--mint);text-decoration:none}
+#drop.compact{flex-wrap:wrap}
+@media(max-width:920px){.toggle span{padding-inline:3px;font-size:13px}.actions{gap:12px}}
+@media(max-width:610px){.actions .badge{display:none}.brand{gap:5px}.bar{gap:4px}.actions{gap:10px}#language{padding:5px 8px}.bar .ic{display:none}.ghost{font-size:13px}.bar{height:auto;min-height:62px;flex-wrap:wrap}.row{flex-wrap:wrap}.row div{min-width:110px}}
 </style>
 </head>
 <body>
@@ -25,10 +31,10 @@ dialog.wide{width:min(765px,94%)}dialog .title{z-index:1;gap:12px}#dialogTitle{o
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </defs></svg>
-<nav><div class="wrap bar"><div class="brand"><svg width="34" height="34"><use href="#book"/></svg>PageParcel</div><div class="actions"><span class="badge"><i></i>离线可用</span><button class="ghost" id="helpBtn"><svg class="ic"><use href="#help"/></svg>使用说明</button></div></div></nav>
+<nav><div class="wrap bar"><div class="brand"><svg width="34" height="34"><use href="#book"/></svg>PageParcel</div><div class="actions"><span class="badge"><i></i><span data-zh="离线可用">Works offline</span></span><button type="button" id="language" class="ghost" lang="zh-Hans" aria-label="Switch to Chinese">中文</button><button class="ghost" id="helpBtn"><svg class="ic"><use href="#help"/></svg><span data-zh="使用说明">Help</span></button></div></div></nav>
 <main class="wrap">
 <header>
-<div><div class="kicker">本地文档工具　 /　 2.0</div><h1>网页与 PDF 图文分卷</h1><p>保留正文、图片和它们的对应位置，打包成一个 ZIP。</p></div>
+<div><div class="kicker" data-zh="本地文档工具　 /　 2.0">LOCAL DOCUMENT TOOLS   /   2.0</div><h1 data-zh="网页与 PDF 图文分卷">Split web pages and PDFs</h1><p data-zh="保留正文、图片和它们的对应位置，打包成一个 ZIP。">Save text and images together in one ZIP, with links to each image in context.</p></div>
 <svg class="art" viewBox="0 0 270 112" aria-hidden="true">
 <g fill="none" stroke="#82958a" stroke-dasharray="4 5" stroke-width="1.5"><path d="M1 60C56 79 77 5 118 43S158 98 219 78"/></g>
 <g transform="translate(35 20) rotate(-14 25 35)" stroke="#224f45" stroke-width="1.7" stroke-linejoin="round"><path d="M-6 7H44V70H-6Z" fill="#a2cfbc"/><path fill="#fffdf6" d="M0 0H36L50 14V63H0Z"/><path d="M36 0V14H50" fill="#f9b48b"/><path d="M9 24H40M9 32H29M9 40H39M9 48H24" stroke="#6b8578"/></g>
@@ -38,72 +44,72 @@ dialog.wide{width:min(765px,94%)}dialog .title{z-index:1;gap:12px}#dialogTitle{o
 </header>
 <div class="workspace">
 <section class="panel intake">
-<div class="title"><h2>选择文档</h2><button id="clear" class="mini" hidden>清空列表</button></div>
+<div class="title"><h2 data-zh="选择文档">Documents</h2><button id="clear" class="mini" hidden data-zh="清空列表">Clear list</button></div>
 <div id="drop">
 <svg class="folder" viewBox="0 0 100 85" aria-hidden="true"><path d="M8 68V22q0-5 6-5h25l9 10h36q6 0 6 5v36Z" fill="#357361" stroke="#20483b" stroke-width="2"/><g transform="rotate(9 53 39)"><rect x="31" y="6" width="45" height="62" rx="4" fill="#fefdf6" stroke="#214e44" stroke-width="2"/><path d="M40 19h26M40 27h19" stroke="#87ab9a" stroke-width="2"/></g><path d="M7 71 3 40q0-4 5-4h84q5 0 5 5l-5 30q-1 5-6 5H14Q8 76 7 71Z" fill="#a3d8bd" stroke="#214e44" stroke-width="2"/><circle cx="50" cy="56" r="13" fill="#fffef6"/><path d="M50 63V49m-5 5 5-5 5 5" fill="none" stroke="#224f45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<strong>把文件拖到这里</strong>
-<p id="types">SingleFile HTML、PDF、TXT、MD、SRT、ASS · 可多选</p>
-<button id="choose" class="mainbutton"><svg class="ic"><use href="#plus"/></svg><span>选择文件</span></button>
-<div class="demos"><button id="webdemo" class="mini">试用图文网页</button><span>·</span><button id="demo" class="mini">试用 PDF</button></div>
+<strong data-zh="把文件拖到这里">Drop files here</strong>
+<p id="types">SingleFile HTML, PDF, TXT, MD, SRT, ASS · Multiple files welcome</p>
+<button id="choose" class="mainbutton"><svg class="ic"><use href="#plus"/></svg><span>Choose files</span></button>
+<div class="demos"><button id="webdemo" class="mini" data-zh="试用图文网页">Try a web page</button><span>·</span><button id="demo" class="mini" data-zh="试用 PDF">Try a PDF</button></div>
 <input type="file" id="files" multiple hidden accept=".html,.htm,.pdf,.txt,.md,.srt,.ass">
 </div>
 <div id="queue" hidden></div>
-<div id="info" class="footnote"><svg class="ic"><use href="#lock"/></svg>文件在当前浏览器中处理，无需上传。</div>
+<div id="info" class="footnote"><svg class="ic"><use href="#lock"/></svg><span data-zh="文件在当前浏览器中处理，无需上传。">Your browser processes files locally. Nothing is uploaded.</span></div>
 </section>
-<section class="panel options"><h2>导出设置</h2>
+<section class="panel options"><h2 data-zh="导出设置">Export settings</h2>
 <fieldset id="settings">
-<legend>输出格式</legend>
+<legend data-zh="输出格式">Output format</legend>
 <div class="toggle">
-<label><input type="radio" name="mode" value="book" checked><span>图文包</span></label>
-<label><input type="radio" name="mode" value="txt"><span>文字 TXT</span></label>
-<label><input type="radio" name="mode" value="pdf"><span>原版 PDF</span></label>
+<label><input type="radio" name="mode" value="book" checked><span data-zh="图文包">Illustrated</span></label>
+<label><input type="radio" name="mode" value="txt"><span data-zh="文字 TXT">Text</span></label>
+<label><input type="radio" name="mode" value="pdf"><span data-zh="原版 PDF">PDF</span></label>
 </div>
 <div id="textOptions">
-<label for="limit">每份 TXT 上限</label>
-<select id="limit"><option value="12">12 KiB　短篇阅读</option><option value="32">32 KiB　长篇阅读</option><option value="128">128 KiB　大分卷</option><option value="960">960 KiB　尽量整本保留</option><option value="0">自定义大小</option></select>
-<div id="customBox" hidden><label for="custom">自定义上限（KiB）</label><input id="custom" type="number" min="1" max="1024" value="64" required></div>
-<p class="hint" id="modeHint">内含 TXT、图文 Markdown、图片、离线阅读页与索引。</p>
-<div id="imageOptions"><label for="minEdge">图片筛选</label>
-<select id="minEdge"><option value="96">过滤小图 · 长边至少 96 px</option><option value="240">保留大图 · 长边至少 240 px</option><option value="0">保留全部尺寸</option></select></div>
+<label for="limit" data-zh="每份 TXT 上限">Max size per TXT file</label>
+<select id="limit"><option value="12" data-zh="12 KiB　短篇阅读">12 KiB · Short sections</option><option value="32" data-zh="32 KiB　长篇阅读">32 KiB · Long sections</option><option value="128" data-zh="128 KiB　大分卷">128 KiB · Large sections</option><option value="960" data-zh="960 KiB　尽量整本保留">960 KiB · Keep more together</option><option value="0" data-zh="自定义大小">Custom size</option></select>
+<div id="customBox" hidden><label for="custom" data-zh="自定义上限（KiB）">Custom limit (KiB)</label><input id="custom" type="number" min="1" max="1024" value="64" required></div>
+<p class="hint" id="modeHint">Includes TXT, Markdown with images, an offline reader, and an index.</p>
+<div id="imageOptions"><label for="minEdge" data-zh="图片筛选">Image size</label>
+<select id="minEdge"><option value="96" data-zh="过滤小图 · 长边至少 96 px">Long edge ≥ 96 px</option><option value="240" data-zh="保留大图 · 长边至少 240 px">Long edge ≥ 240 px</option><option value="0" data-zh="保留全部尺寸">Keep all sizes</option></select></div>
 <div id="webOptions">
-<label><input type="checkbox" id="clean" checked>清理网页导航、侧栏和页脚</label>
-<label title="可能含私人路径，仅在需要时勾选"><input type="checkbox" id="source">写入来源网址（去除参数和锚点）</label>
+<label><input type="checkbox" id="clean" checked><span data-zh="清理网页导航、侧栏和页脚">Remove navigation, sidebars, and footers</span></label>
+<label id="sourceLabel" title="Paths may include personal information."><input type="checkbox" id="source"><span data-zh="写入来源网址（去除参数和锚点）">Include source URL without query or fragment</span></label>
 </div>
 <div id="ocrBox">
-<label for="ocr">PDF 扫描页识别</label>
-<select id="ocr"><option value="auto">自动识别 · 简中 + 英文</option><option value="off">仅提取现有文字</option><option value="all">全部页面使用 OCR</option></select>
+<label for="ocr" data-zh="PDF 扫描页识别">Scanned PDF pages</label>
+<select id="ocr"><option value="auto" data-zh="自动识别 · 简中 + 英文">Auto OCR · English and Simplified Chinese</option><option value="off" data-zh="仅提取现有文字">Use existing text only</option><option value="all" data-zh="全部页面使用 OCR">Run OCR on every page</option></select>
 </div></div>
 <div id="pdfOptions" hidden>
-<label for="pages">每份 PDF 页数</label>
+<label for="pages" data-zh="每份 PDF 页数">Pages per PDF</label>
 <input type="number" id="pages" min="1" max="10000" value="20" required>
-<p class="hint">按页复制原有图文，适合插画、漫画和扫描书。书签、交互表单与签名可能无法保留。</p>
+<p class="hint" data-zh="按页复制原有图文，适合插画、漫画和扫描书。书签、交互表单与签名可能无法保留。">Split by page count to preserve the layout of comics, illustrations, and scans. Bookmarks, interactive forms, and signatures may be lost.</p>
 </div>
 </fieldset>
 <div class="bottom">
-<div id="status" role="status" aria-live="polite">等待添加文件</div>
+<div id="status" role="status" aria-live="polite">Waiting for files</div>
 <progress value="0" max="1" hidden></progress>
-<button id="start" class="mainbutton" disabled><svg class="ic"><use href="#down"/></svg><span>切分并下载 ZIP</span></button>
-<a id="again" download hidden>再次下载</a><button class="mini" hidden id="cancel">取消处理</button></div>
+<button id="start" class="mainbutton" disabled><svg class="ic"><use href="#down"/></svg><span data-zh="切分并下载 ZIP">Split and download ZIP</span></button>
+<a id="again" download hidden data-zh="再次下载">Download again</a><button class="mini" hidden id="cancel" data-zh="取消处理">Cancel</button></div>
 </section>
 </div>
-<footer><span>PageParcel　 /　 v2.0</span><span>离线运行 · 不修改原文件</span><button class="mini" id="legal">开源组件</button></footer>
+<footer><span>PageParcel　 /　 v2.0</span><span data-zh="离线运行 · 不修改原文件">Offline · Originals stay intact</span><button class="mini" id="legal" data-zh="开源组件">Open-source licenses</button></footer>
 </main>
-<dialog><div class="title"><h2 id="dialogTitle">使用说明</h2><button class="mini" id="close">关闭 ×</button></div>
+<dialog><div class="title"><h2 id="dialogTitle">Help</h2><button class="mini" id="close" data-zh="关闭 ×">Close ×</button></div>
 <div id="gallery" hidden></div>
 <div id="how">
-<h3>保存网页和图片</h3>
-<p>先展开折叠内容，滚动到图片加载完成，再用 SingleFile 保存普通单文件 HTML。拖入 .html 或 .htm，选择「图文包」。仅提取嵌在网页里的图片，不会联网补图。外链、解码失败和清理误删都可能导致缺图。侧栏有正文时取消清理。图片过小时可选「保留全部尺寸」。</p>
-<h3>打开图文包</h3>
-<p>完整解压 ZIP，打开 READ.html。点缩略图跳到原文，点正文里的图查看大图。WITH_IMAGES 里的 Markdown 通过相对路径引用 IMAGES，同一张图可以有多处引用。TXT 保留纯文字，index.json 记录图注、前后文与卷内位置。PDF 里的位图另存为 PNG，按原页关联，矢量图和页面布局请查看原版 PDF。</p>
-<p>导出后点文件旁的「查看图文」抽查匹配。来源网址默认不写入，勾选后保留可识别的站点和路径，网址路径、图像元数据和正文仍可能含有个人信息。</p>
-<h3>把长文档交给阅读器</h3>
-<p>选择「文字 TXT」导出 UTF-8 分卷，原 PDF 的图片、表格和字体排版不会保留。把每本书的 TEXT 目录分别交给阅读器，按文件编号顺序阅读。index.json 供进度管理使用，页码从 PDF 封面开始计数。选择大分卷时，索引还会列出约每 12 KiB 的建议续读位置。只读某一册时无需导入索引。</p>
-<h3>怎么看扫描件？</h3>
-<p>自动模式会识别没有文字、文字很少或有乱码迹象的页。混合图文页可能漏掉图片里的字，必要时改用「全部页面使用 OCR」。识别简体中文和英文，速度较慢。凡有 OCR、空页或其他疑点，文字放在 REVIEW 目录，页码列在 index.json。请人工检查后再用。页面顺序校验无法保证识别率或多栏对白顺序。</p>
-<h3>保留原版面</h3>
-<p>「原版 PDF」按页数拆分，无需识别文字。加密、受保护或损坏的文件可能无法处理。大书、复杂图像可能耗尽浏览器内存，请尽量分批。下载后先检查 ZIP。原文件与压缩包请自行妥善保存。</p>
-<h3>本地运行</h3>
-<p>保存 HTML 后用新版桌面浏览器打开。程序只在本地运行，不向外部服务发出请求。ZIP 没有加密，包含文件名和提取的正文。浏览器的下载目录、同步或备份由你的设备设置决定。清空列表会释放当前结果，已下载的文件会保留。</p>
+<h3 data-zh="保存网页和图片">Save web pages with images</h3>
+<p data-zh="先展开折叠内容，滚动到图片加载完成，再用 SingleFile 保存普通单文件 HTML。拖入 .html 或 .htm，选择「图文包」。仅提取嵌在网页里的图片，不会联网补图。外链、解码失败和清理误删都可能导致缺图。侧栏有正文时取消清理。图片过小时可选「保留全部尺寸」。">Expand the sections you need and scroll until the images load. Use SingleFile to save a regular HTML file. Drop the .html or .htm file here and choose Illustrated. PageParcel only reads embedded images. If content is missing, try keeping sidebars or choosing Keep all sizes. External and unreadable images cannot be recovered offline.</p>
+<h3 data-zh="打开图文包">Read an illustrated pack</h3>
+<p data-zh="完整解压 ZIP，打开 READ.html。点缩略图跳到原文，点正文里的图查看大图。WITH_IMAGES 里的 Markdown 通过相对路径引用 IMAGES，同一张图可以有多处引用。TXT 保留纯文字，index.json 记录图注、前后文与卷内位置。PDF 里的位图另存为 PNG，按原页关联，矢量图和页面布局请查看原版 PDF。">Extract the entire ZIP and open READ.html. Choose a thumbnail to jump to its context, then click the image to see it full size. Keep WITH_IMAGES beside IMAGES so that the Markdown links work. Repeated images share a file. The TXT files contain plain text. The index.json file records captions, nearby text, and offsets. PDF images are saved as PNGs and grouped by page. Check the original PDF for vectors and exact layout.</p>
+<p data-zh="导出后点文件旁的「查看图文」抽查匹配。来源网址默认不写入，勾选后保留可识别的站点和路径，网址路径、图像元数据和正文仍可能含有个人信息。">After export, choose Preview beside a file to check its images. Source URLs are omitted by default. Even with query strings removed, paths, image metadata, and document text can contain private information.</p>
+<h3 data-zh="把长文档交给阅读器">Read longer documents</h3>
+<p data-zh="选择「文字 TXT」导出 UTF-8 分卷，原 PDF 的图片、表格和字体排版不会保留。把每本书的 TEXT 目录分别交给阅读器，按文件编号顺序阅读。index.json 供进度管理使用，页码从 PDF 封面开始计数。选择大分卷时，索引还会列出约每 12 KiB 的建议续读位置。只读某一册时无需导入索引。">Choose Text for numbered UTF-8 files without the original layout or images. Import the TEXT folder for each book separately and read in file order. The index.json file tracks positions from the first PDF page, including the cover. For large parts, it also suggests breaks roughly every 12 KiB. You can read an individual file without the index.</p>
+<h3 data-zh="怎么看扫描件？">Check scanned pages</h3>
+<p data-zh="自动模式会识别没有文字、文字很少或有乱码迹象的页。混合图文页可能漏掉图片里的字，必要时改用「全部页面使用 OCR」。识别简体中文和英文，速度较慢。凡有 OCR、空页或其他疑点，文字放在 REVIEW 目录，页码列在 index.json。请人工检查后再用。页面顺序校验无法保证识别率或多栏对白顺序。">Auto OCR checks for little or no text and signs of encoding problems. For scans mixed with digital text, try OCR on every page. English and Simplified Chinese recognition can take time. Check the REVIEW folder and the page numbers in index.json. Verify spelling, column order, and dialogue manually.</p>
+<h3 data-zh="保留原版面">Preserve the original layout</h3>
+<p data-zh="「原版 PDF」按页数拆分，无需识别文字。加密、受保护或损坏的文件可能无法处理。大书、复杂图像可能耗尽浏览器内存，请尽量分批。下载后先检查 ZIP。原文件与压缩包请自行妥善保存。">Choose PDF to copy pages without OCR. Encrypted, protected, or damaged files may fail. If memory runs low, work in smaller batches. Check the ZIP before relying on it and keep the originals.</p>
+<h3 data-zh="本地运行">Work offline</h3>
+<p data-zh="保存 HTML 后用新版桌面浏览器打开。程序只在本地运行，不向外部服务发出请求。ZIP 没有加密，包含文件名和提取的正文。浏览器的下载目录、同步或备份由你的设备设置决定。清空列表会释放当前结果，已下载的文件会保留。">Open the downloaded HTML in a recent desktop browser. Processing stays on your device. ZIP files are unencrypted and include file names and extracted text. Your device controls downloads, sync, and backups. Clearing the list releases current results and leaves downloaded files intact.</p>
 </div>
 <pre id="notices" hidden>=== pdfjs-dist / LICENSE ===
 
@@ -1701,7 +1707,7 @@ const WebBook=(()=>{
     const cache=new Map();
     for(const [i,{values,where}] of pictures.entries()){
       guard();
-      if(i%8===0){update(i/pictures.length,'提取网页图片 '+(i+1)+' / '+pictures.length);await pause()}
+      if(i%8===0){update(i/pictures.length,T('Extracting image ','提取网页图片 ')+(i+1)+' / '+pictures.length);await pause()}
       let stored,reason=values.length?'decode_error':'not_embedded',filtered=false;
       for(const url of values){
         if(/^data:image\/svg\+xml,/i.test(url)&&url.length<300&&/rect fill-opacity=.0./.test(url))continue;
@@ -1801,7 +1807,8 @@ const Illustrated=(()=>{
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const md=s=>s.replace(/[\\\[\]()*_#~|!+>.$~{}-]/g,'\\$&').replaceAll(String.fromCharCode(96),'\\'+String.fromCharCode(96)).replaceAll('&','&amp;').replaceAll('<','&lt;');
   const titleOf=f=>f.caption||f.alt||f.section||f.image_id;
-  const location=f=>(f.page?'第 '+f.page+' 页 · 同页参考':f.section||'网页原位')+' · '+f.part;
+  const pageLabel=(page,zh)=>zh?'第 '+page+' 页 · 同页参考':'Page '+page+' · Same-page reference';
+  const location=(f,zh=false)=>(f.page?pageLabel(f.page,zh):f.section||(zh?'网页原位':'In context'))+' · '+f.part;
   function locate(t,whole,book){
     const byPart=t.entries.map(()=>[]);
     const partIndex=new Map(t.entries.map((e,i)=>[e.file,i]));
@@ -1837,10 +1844,10 @@ const Illustrated=(()=>{
     }
     return byPart;
   }
-  function figure(f){
-    return '<figure id="'+f.id+'"><a href="'+f.file+'"><img loading="lazy" src="'+f.file+'" alt="'+esc(f.alt||titleOf(f))+'"></a><figcaption>'+esc(f.id+' · '+location(f))+'</figcaption></figure>';
+  function figure(f,zh){
+    return '<figure id="'+f.id+'"><a href="'+f.file+'"><img loading="lazy" src="'+f.file+'" alt="'+esc(f.alt||titleOf(f))+'"></a><figcaption>'+esc(f.id+' · '+location(f,zh))+'</figcaption></figure>';
   }
-  function article(t,meta,book,byPart,out){
+  function article(t,meta,book,byPart,out,zh){
     const body=[],nav=[],dec=new TextDecoder('utf-8',{ignoreBOM:true});
     for(const [i,e] of t.entries.entries()){
       const text=dec.decode(t.data[i]);
@@ -1864,30 +1871,32 @@ const Illustrated=(()=>{
         }
         if(cp!==f.part_offset||!book.files[f.file])throw Error('图文关联校验失败');
         flush();
-        body.push(figure(f));
-        const where=f.page?'第 '+f.page+' 页 · 同页参考':titleOf(f);
+        body.push(figure(f,zh));
+        const where=f.page?pageLabel(f.page,zh):titleOf(f);
         markdown.push('\n\n!['+f.id+' · '+md(where)+'](../'+f.file+')\n\n');
         nav.push('<a title="'+esc(titleOf(f))+'" href="#'+f.id+'"><img loading="lazy" src="'+f.file+'" alt="'+esc(titleOf(f))+'"><span>'+f.id+'</span></a>');
       }
       u=text.length;flush();body.push('</section>');
       out[e.markdown]=Parcel.encode(markdown.join(''));
     }
-    const title=esc(meta.title||'未命名文档');
-    const html='<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">'+
+    const title=esc(meta.title||(zh?'未命名文档':'Untitled document'));
+    const html='<!doctype html><html lang="'+(zh?'zh-Hans':'en')+'"><head><meta charset="utf-8">'+
       '<meta http-equiv="Content-Security-Policy" content="default-src &#39;none&#39;; img-src &#39;self&#39; file:; style-src &#39;unsafe-inline&#39;; base-uri &#39;none&#39;; form-action &#39;none&#39;">'+
       '<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · PageParcel</title><style>'+
       'body{margin:0 auto;padding:32px 5% 80px;max-width:790px;background:#fbfaf4;color:#1e3a33;font:17px/1.9 system-ui,sans-serif;overflow-wrap:anywhere}h1{font-size:clamp(22px,4vw,34px);line-height:1.38;margin:10px 0}b{font:700 20px Georgia;color:#1b6351}p,figcaption,nav span,summary{font-size:13px;color:#46665b}summary{cursor:pointer}h2{font:14px monospace;color:#a04d26;margin:34px 0 14px;padding:8px 0;border-bottom:1px solid #e1e4db}section>span{white-space:pre-wrap}figure{text-align:center;margin:14px auto 0;padding:12px;background:white;border:1px solid #e1e4db;border-radius:12px;scroll-margin-top:10px}figure:target{outline:2px solid #d78959}img{max-width:100%;max-height:80vh;border-radius:5px}a{color:inherit}nav{display:flex;overflow:auto;gap:12px;padding:10px 0}nav a{display:grid;text-align:center;text-decoration:none}nav img{width:100px;max-width:none;height:76px;object-fit:contain;background:#efece2}footer{margin-top:44px;font-size:14px}</style></head><body>'+
-      '<b id="top">PageParcel</b><h1>'+title+'</h1><p>'+t.entries.length+' 卷 · '+book.assets.length+' 张图片 · '+book.figures.length+' 处引用'+
-      (book.issues.length?' · '+book.issues.length+' 处图片未提取':'')+(meta.source_kind==='PDF'?' · 图片置于原页文字前，同页内的图文顺序请核对原件':'')+(meta.mode==='REVIEW'?' · 文字待复核':'')+'</p>'+
-      (nav.length?'<details open><summary>按图片跳到原文</summary><nav>'+nav.join('')+'</nav></details>':'')+
-      '<main>'+body.join('')+'</main><footer><a href="#top">返回顶部 ↑</a></footer></body></html>';
+      '<b id="top">PageParcel</b><h1>'+title+'</h1><p>'+(zh?t.entries.length+' 卷 · '+book.assets.length+' 张图片 · '+book.figures.length+' 处引用'+
+      (book.issues.length?' · '+book.issues.length+' 处图片未提取':'')+(meta.source_kind==='PDF'?' · 图片置于原页文字前，同页内的图文顺序请核对原件':'')+(meta.mode==='REVIEW'?' · 文字待复核':''):
+      'Parts: '+t.entries.length+' · Images: '+book.assets.length+' · References: '+book.figures.length+
+      (book.issues.length?' · Missing images: '+book.issues.length:'')+(meta.source_kind==='PDF'?' · Images precede the text of each page. See the PDF for the original layout.':'')+(meta.mode==='REVIEW'?' · Check extracted text':''))+'</p>'+
+      (nav.length?'<details open><summary>' + (zh?'按图片跳到原文':'Jump to an image in context') + '</summary><nav>'+nav.join('')+'</nav></details>':'')+
+      '<main>'+body.join('')+'</main><footer><a href="#top">' + (zh?'返回顶部 ↑':'Back to top ↑') + '</a></footer></body></html>';
     out['READ.html']=Parcel.encode(html);
   }
-  function pack(t,pages,book,meta,out){
+  function pack(t,pages,book,meta,out,zh=false){
     const byPart=locate(t,pages.join('\n\n'),book);
     Object.assign(meta,{schema_version:2,images:book.assets,figures:book.figures,missing_images:book.issues,filtered_images:book.filtered,min_long_edge:book.min});
     Object.assign(out,book.files);
-    article(t,meta,book,byPart,out);
+    article(t,meta,book,byPart,out,zh);
   }
   return {pack,titleOf,location};
 })();
@@ -1906,12 +1915,45 @@ const fmt=n=>n>=1048576?(n/1048576).toFixed(1)+' MiB':Math.ceil(n/1024)+' KiB';
 const isHTML=f=>/\.html?$/i.test(f.name);
 const ext=f=>f.name.split('.').at(-1).toLowerCase();
 let selection=[],resultURL='',running=false,cancelled=false,ocrWorker=null,workerURL='',reader=null;
+// Only UI labels are localized. Input, extracted text and ZIP bytes are never rewritten.
+let chinese=false;
+const T=(en,zh)=>chinese?zh:en;
+const bilingual=new Map();
+function display(el,copy){
+  if(Array.isArray(copy)){
+    bilingual.set(el,copy);
+    el.textContent=T(...copy);
+  }else{
+    bilingual.delete(el);
+    el.textContent=copy;
+  }
+}
+for(const el of document.querySelectorAll('[data-zh]'))display(el,[el.textContent,el.dataset.zh]);
+function languageUI(){
+  document.documentElement.lang=T('en','zh-Hans');
+  const button=$('language');
+  button.lang=T('zh-Hans','en');
+  button.textContent=T('中文','English');
+  button.setAttribute('aria-label',T('Switch to Chinese','切换到英文'));
+  $('sourceLabel').title=T('Paths may include personal information.','可能含私人路径，仅在需要时勾选');
+  for(const [el,copy] of bilingual){
+    if(el.isConnected)el.textContent=T(...copy);
+    else bilingual.delete(el);
+  }
+  for(const [i,el] of [...$('queue').children].entries()){
+    el.lastElementChild.setAttribute('aria-label',T('Remove ','移除 ')+selection[i].name);
+  }
+}
+$('language').onclick=()=>{
+  chinese=!chinese;
+  languageUI();
+};
 function note(message,warning=false){
-  $('status').textContent=message;
+  display($('status'),message);
   $('status').classList.toggle('bad',warning);
 }
 function invalidate(){
-  for(const btn of document.querySelectorAll('.show-book'))btn.remove();
+  for(const btn of document.querySelectorAll('.show-book')){bilingual.delete(btn);btn.remove()}
   clearPreview();
   if(resultURL) URL.revokeObjectURL(resultURL);
   resultURL=''; $('again').removeAttribute('href');$('again').hidden=true;
@@ -1923,20 +1965,23 @@ function sync(message='',warning=false){
   $('webOptions').hidden=pdf||(!html&&!!n);
   $('ocrBox').hidden=!hasPDF&&!!n;
   $('imageOptions').hidden=mode()!=='book'||(!html&&!hasPDF&&!!n);
-  $('modeHint').textContent=mode()==='book'?'内含 TXT、图文 Markdown、可用图片、离线阅读页和索引。':'按章节或场景切分，保留纯文字和索引。';
+  display($('modeHint'),mode()==='book'
+    ?['Includes TXT, Markdown, images, an offline reader, and an index.','内含 TXT、图文 Markdown、可用图片、离线阅读页和索引。']
+    :['Split text at chapters or scenes and include a position index.','按章节或场景切分，保留纯文字和索引。']);
   $('webdemo').hidden=pdf;
   document.querySelector('.demos span').hidden=pdf;
   $('textOptions').hidden=pdf; $('pdfOptions').hidden=!pdf;
   $('customBox').hidden=$('limit').value!=='0';
   $('ocr').disabled=!hasPDF&&!!n;
-  $('types').textContent=pdf?'PDF · 可多选':'SingleFile HTML、PDF、TXT、MD、SRT、ASS · 可多选';
+  display($('types'),pdf?['PDF · Select one or more','PDF · 可多选']:['SingleFile HTML, PDF, TXT, MD, SRT, ASS · Select one or more','SingleFile HTML、PDF、TXT、MD、SRT、ASS · 可多选']);
   $('files').accept=pdf?'.pdf':'.html,.htm,.pdf,.md,.txt,.srt,.ass';
   $('clear').hidden=$('queue').hidden=!n;
   $('drop').classList.toggle('compact',!!n);
-  $('choose').querySelector('span').textContent=n?'继续添加':'选择文件';
+  display($('choose').querySelector('span'),n?['Add files','继续添加']:['Choose files','选择文件']);
   const wrong=pdf&&selection.some(f=>ext(f)!=='pdf');
   $('start').disabled=!n||wrong;
   $('queue').replaceChildren();
+  for(const el of bilingual.keys())if(!el.isConnected)bilingual.delete(el);
   selection.forEach((f,i)=>{
     const el=document.createElement('div');el.className='row';
     el.innerHTML='<b></b><div><strong></strong><small></small></div><button type="button">×</button>';
@@ -1944,12 +1989,13 @@ function sync(message='',warning=false){
     el.querySelector('strong').textContent=f.name;
     el.querySelector('small').textContent=fmt(f.size);
     const btn=el.querySelector('button');
-    btn.setAttribute('aria-label','移除 '+f.name);
+    btn.setAttribute('aria-label',T('Remove ','移除 ')+f.name);
     btn.onclick=()=>{if(!running){selection.splice(i,1);sync()}};
     $('queue').append(el);
   });
-  note(wrong?'按页切分只支持 PDF，请移除其他格式或切回图文包。':
-    message||(n?'已选择 '+n+' 份文档，合计 '+fmt(selection.reduce((a,f)=>a+f.size,0)):'等待添加文件'),warning||wrong);
+  const total=fmt(selection.reduce((a,f)=>a+f.size,0));
+  note(wrong?['Remove non-PDF files or switch to Illustrated.','按页切分只支持 PDF，请移除其他格式或切回图文包。']:
+    message||(n?[n+(n===1?' file':' files')+' · '+total,'已选择 '+n+' 份文档，合计 '+total]:['Waiting for files','等待添加文件']),warning||wrong);
 }
 function add(files){
   if(running)return;
@@ -1958,7 +2004,7 @@ function add(files){
     if(!/\.(html?|pdf|txt|md|srt|ass)$/i.test(f.name)||!f.size){skipped++;continue}
     selection.push(f);
   }
-  sync(skipped?'跳过 '+skipped+' 个空文件或不支持的文件。':'',!!skipped);
+  sync(skipped?['Skipped empty or unsupported files: '+skipped,'跳过 '+skipped+' 个空文件或不支持的文件。']:'',!!skipped);
 }
 $('choose').onclick=()=>$('files').click();
 $('files').onchange=e=>{add([...e.target.files]);e.target.value=''};
@@ -1976,7 +2022,7 @@ $('demo').onclick=async()=>{
       p.drawText(['At noon, a second river appeared on the map.','The margin read: Follow it before sunset.','At dusk, we found the mapmaker at home.'][k-1],{x:40,y:275,size:15,font});
     }
     add([new File([await d.save()],'Atlas-demo.pdf',{type:'application/pdf'})]);
-  }catch{note('示例无法加载，请用新版浏览器打开。',true)}
+  }catch{note(['Could not load the demo. Try a recent browser.','示例无法加载，请用新版浏览器打开。'],true)}
 };
 $('settings').onchange=()=>sync();
 $('settings').oninput=e=>{if(e.target.type==='number')sync()};
@@ -1988,15 +2034,15 @@ $('helpBtn').onclick=$('legal').onclick=e=>{
   clearPreview();
   const help=e.currentTarget.id==='helpBtn';
   $('how').hidden=!help; $('notices').hidden=help;
-  $('dialogTitle').textContent=help?'使用说明':'开源组件与许可';
+  $('dialogTitle').textContent=help?T('Help','使用说明'):T('Open-source licenses','开源组件与许可');
   document.querySelector('dialog').showModal(); document.querySelector('dialog').scrollTop=0;
 };
 $('close').onclick=()=>document.querySelector('dialog').close();
-$('cancel').onclick=()=>{cancelled=true;note('正在停止…')};
+$('cancel').onclick=()=>{cancelled=true;note(['Stopping…','正在停止…'])};
 function guard(){if(cancelled)throw Error('已取消')}
 function row(i,txt,bad=false){
   const tag=$('queue').children[i].querySelector('small');
-  tag.textContent=txt;tag.classList.toggle('bad',bad);
+  display(tag,txt);tag.classList.toggle('bad',bad);
 }
 const modules=new Map();
 async function loadCode(key){
@@ -2082,13 +2128,13 @@ async function readPDF(bytes,ocr,update,book){
     const doc=await task.promise;
     const pages=[],review=[],recognized=[];
     for(let i=1;i<=doc.numPages;i++){
-      guard();update((i-1)/doc.numPages,'读页 '+i+' / '+doc.numPages);
+      guard();update((i-1)/doc.numPages,[T('Reading page ','读页 ')+i,doc.numPages].join(' / '));
       const page=await doc.getPage(i);
       let text='',failed=false;
       try {text=textLines((await page.getTextContent()).items)}catch{failed=true}
       const short=text.replace(/\s/g,'').length<12, odd=/[\uFFFD\u0000]/.test(text);
       if(ocr==='all'||(ocr==='auto'&&(short||odd||failed))){
-        guard();update((i-1)/doc.numPages,'OCR 识别第 '+i+' / '+doc.numPages+' 页');
+        guard();update((i-1)/doc.numPages,T('OCR · Page '+i+' / '+doc.numPages,'OCR 识别第 '+i+' / '+doc.numPages+' 页'));
         let data;
         try{data=await recognize(page)}catch{
           guard();
@@ -2115,7 +2161,7 @@ async function pdfVolumes(bytes,per,update){
   const total=src.getPageCount(),out={},entries=[];
   if(!total) throw Error('PDF 没有页面');
   for(let begin=0;begin<total;begin+=per){
-    guard();update(begin/total,'拆分第 '+(begin+1)+' / '+total+' 页');
+    guard();update(begin/total,T('Splitting page '+(begin+1)+' / '+total,'拆分第 '+(begin+1)+' / '+total+' 页'));
     const d=await PDFDocument.create(),end=Math.min(total,begin+per);
     const pages=await d.copyPages(src,Array.from({length:end-begin},(_,k)=>begin+k));
     for(const p of pages)d.addPage(p);
@@ -2125,7 +2171,7 @@ async function pdfVolumes(bytes,per,update){
     out['PDF/'+file]=[data,{level:0}];entries.push({file,first_page:begin+1,last_page:end,bytes:data.length});
     await pause();
   }
-  return {out,meta:{mode:'PDF',source_pages:total,parts:entries},message:total+' 页 · '+entries.length+' 份 PDF'};
+  return {out,meta:{mode:'PDF',source_pages:total,parts:entries},message:[total+' pages · PDF files: '+entries.length,total+' 页 · '+entries.length+' 份 PDF']};
 }
 async function textVolumes(bytes,file,limit,ocr,update){
   const pdf=ext(file)==='pdf',html=isHTML(file),book=mode()==='book'?new Pictures.Book(Number($('minEdge').value)):null;
@@ -2135,7 +2181,7 @@ async function textVolumes(bytes,file,limit,ocr,update){
     const text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
     if(html){
       if(/PK\x03\x04/.test(text))throw Error('请用 SingleFile 保存普通 HTML，压缩归档不支持。');
-      update(.02,'整理网页正文');await pause();
+      update(.02,T('Reading page content','整理网页正文'));await pause();
       parsed=await WebBook.read(text,{book,clean:$('clean').checked,source:$('source').checked},update);
     }else parsed={pages:[text],review:[],recognized:[]};
   }
@@ -2154,25 +2200,46 @@ async function textVolumes(bytes,file,limit,ocr,update){
   if(book){
     meta.title=meta.title||Parcel.safeName(file.name);
     meta.source_kind=meta.source_kind||ext(file).toUpperCase();
-    Illustrated.pack(t,pages,book,meta,out);
+    Illustrated.pack(t,pages,book,meta,out,chinese);
   }
   const message=(pdf?pages.length+' 页 · ':'')+(pages.some(s=>s.trim())?t.entries.length+' 份 TXT · 已校验':'纯图片 · 未提取正文')+
     (review.length?' · '+review.length+' 页待复核（第 '+review.slice(0,5).map(r=>r.page).join('、')+(review.length>5?'…':'')+' 页）':'')+(forced?' · 有强制断点':'');
   const extra=book&&(html||pdf)?' · '+book.assets.length+' 张图 / '+book.figures.length+' 处引用'+
     (book.filtered?' · 已滤 '+book.filtered:'')+(book.issues.length?' · 缺图 '+book.issues.length:'')+
     (meta.css_review?' · 样式待复核':''):'';
-  return {out,meta,book,message:message+extra,warn:dir==='REVIEW'||!!book?.issues.length||!!meta.css_review};
+  const english=[
+    pdf?'Pages: '+pages.length:'',
+    pages.some(s=>s.trim())?'TXT files verified: '+t.entries.length:'Images only',
+    review.length?'Check pages: '+review.slice(0,5).map(r=>r.page).join(', ')+(review.length>5?'…':''):'',
+    forced?'Forced break':'',
+    book&&(html||pdf)?'Images: '+book.assets.length+' / references: '+book.figures.length:'',
+    book?.filtered?'Filtered: '+book.filtered:'',
+    book?.issues.length?'Missing: '+book.issues.length:'',
+    meta.css_review?'Check styles':''
+  ].filter(Boolean).join(' · ');
+  return {out,meta,book,message:[english,message+extra],warn:dir==='REVIEW'||!!book?.issues.length||!!meta.css_review};
 }
+const errors={
+  '没有识别到可读文字。可改选「原版 PDF」保留页面。':'No readable text. For PDFs, select PDF to keep the original pages.',
+  '网页没有可读正文，图像过小。请改选「保留全部尺寸」。':'No text found and the images are too small. Choose Keep all sizes.',
+  '网页没有可读正文或可用图片。请检查已保存的内容，或取消网页清理。':'No readable text or images. Check the saved page or disable cleanup.',
+  '请用 SingleFile 保存普通 HTML，压缩归档不支持。':'Save regular HTML with SingleFile. Compressed archives are unsupported.',
+  '图片位置校验失败':'Image position check failed.',
+  '图文关联校验失败':'Image reference check failed.',
+  '页数校验失败':'Page count check failed.',
+  'PDF 没有页面':'This PDF has no pages.',
+  'OCR 未能完成，请尝试仅提取现有文字或导出原版 PDF。':'OCR failed. Try using existing text only or choose PDF.'
+};
 function failure(e){
   const msg=String(e?.message||e);
-  if(e?.name==='PasswordException'||/encrypted|password/i.test(msg))return '无法处理加密 PDF，请选择可直接读取的副本。';
-  if(/UTF-?8|encoded data/i.test(msg))return '请先将文本另存为 UTF-8。';
-  if(/没有识别到|网页没有可读正文|请用 SingleFile|校验失败|没有页面|OCR 未能完成/.test(msg))return msg;
-  return '处理失败，请检查文件是否损坏或过大，或改用另一种导出方式。';
+  if(e?.name==='PasswordException'||/encrypted|password/i.test(msg))return ['Cannot read an encrypted PDF. Choose an unencrypted copy.','无法处理加密 PDF，请选择可直接读取的副本。'];
+  if(/UTF-?8|encoded data/i.test(msg))return ['Save text as UTF-8 first.','请先将文本另存为 UTF-8。'];
+  if(Object.hasOwn(errors,msg))return [errors[msg],msg];
+  return ['Check for damage, try smaller files, or change the output format.','处理失败，请检查文件是否损坏或过大，或改用另一种导出方式。'];
 }
 function lock(yes){
   running=yes;
-  for(const el of document.querySelectorAll('#settings,#choose,#demo,#webdemo,#clear,#queue button,#start')) el.disabled=yes;
+  for(const el of document.querySelectorAll('#language,#settings,#choose,#demo,#webdemo,#clear,#queue button,#start')) el.disabled=yes;
   $('cancel').hidden=!yes;document.querySelector('progress').hidden=!yes;
 }
 $('start').onclick=async()=>{
@@ -2185,11 +2252,11 @@ $('start').onclick=async()=>{
   const zip={},previews=[],progress=document.querySelector('progress');
   progress.value=0;
   try{
-    selection.forEach((f,i)=>row(i,'等待处理'));
+    selection.forEach((f,i)=>row(i,['Waiting','等待处理']));
     for(const [i,file] of selection.entries()){
       guard();
-      const update=(p,msg)=>{progress.value=(i+p)/selection.length;row(i,msg);note('文档 '+(i+1)+' / '+selection.length+' · '+msg)};
-      update(0,'准备中…'); await pause();
+      const update=(p,msg)=>{progress.value=(i+p)/selection.length;row(i,msg);note(T('File ','文档 ')+(i+1)+' / '+selection.length+' · '+msg)};
+      update(0,T('Preparing…','准备中…')); await pause();
       try{
         const bytes=new Uint8Array(await file.arrayBuffer());
         const id=await Pictures.digest(bytes);
@@ -2204,21 +2271,22 @@ $('start').onclick=async()=>{
       }catch(e){guard();row(i,failure(e),true);fail++}
     }
     guard();
-    if(!ok){note('没有可打包的内容，请查看文件旁的提示。',true);return}
+    if(!ok){note(['Nothing to export. Check the message beside each file.','没有可打包的内容，请查看文件旁的提示。'],true);return}
     if(Object.values(zip).reduce((n,f)=>n+(Array.isArray(f)?f[0]:f).length,0)>0xE0000000)throw Error('请分批导出');
     if(Object.keys(zip).length>=65535)throw Error('文件数量过多，请分批处理。');
-    note('打包中…');progress.value=1;await pause();guard();
+    note(T('Creating ZIP…','打包中…'));progress.value=1;await pause();guard();
     const packed=fflate.zipSync(zip,{level:5});
     const a=$('again');
     resultURL=URL.createObjectURL(new Blob([packed],{type:'application/zip'}));
     a.href=resultURL;
-    a.download=(selection.length===1?Parcel.safeName(selection[0].name):'PageParcel')+(pdf?'_PDF':mode()==='book'?'_图文':'_TXT')+'.zip';
+    a.download=(selection.length===1?Parcel.safeName(selection[0].name):'PageParcel')+(pdf?'_PDF':mode()==='book'?T('_Illustrated','_图文'):'_TXT')+'.zip';
     for(const show of previews)show();
     a.hidden=false;a.click();
-    note('已打包 '+ok+' 份文档 · '+fmt(packed.length)+(warnings?' · '+warnings+' 份待复核':'')+(fail?' · '+fail+' 份失败未收录':''),!!(warnings||fail));
+    note(['Files packed: '+ok+' · '+fmt(packed.length)+(warnings?' · Review: '+warnings:'')+(fail?' · Failed: '+fail:''),
+      '已打包 '+ok+' 份文档 · '+fmt(packed.length)+(warnings?' · '+warnings+' 份待复核':'')+(fail?' · '+fail+' 份失败未收录':'')],!!(warnings||fail));
   }catch(e){
-    if(cancelled)selection.forEach((f,i)=>row(i,'已取消'));
-    note(cancelled?'已取消，本次未生成 ZIP。':'打包失败，请减少文件或分卷数量后重试。',true);
+    if(cancelled)selection.forEach((f,i)=>row(i,['Canceled','已取消']));
+    note(cancelled?['Canceled. No ZIP was created.','已取消，本次未生成 ZIP。']:['Could not create the ZIP. Try fewer files or parts.','打包失败，请减少文件或分卷数量后重试。'],true);
   }finally{
     lock(false);
     if(ocrWorker){ocrWorker.terminate();ocrWorker=null}
@@ -2237,7 +2305,7 @@ function clearPreview(){
 dialog.addEventListener('close',clearPreview);
 function addPreview(i,book,meta){
   const btn=document.createElement('button');
-  btn.type='button';btn.className='show-book';btn.textContent='查看图文';
+  btn.type='button';btn.className='show-book';display(btn,['Preview','查看图文']);
   const item=$('queue').children[i];
   item.insertBefore(btn,item.lastElementChild);
   btn.onclick=()=>{
@@ -2253,13 +2321,13 @@ function addPreview(i,book,meta){
     $('how').hidden=$('notices').hidden=true;gallery.hidden=false;
     $('dialogTitle').textContent=meta.title;
     dialog.classList.add('wide');
-    make('p',gallery,book.assets.length+' 张图片 · '+book.figures.length+' 处引用 · 已过滤 '+book.filtered+' 处小图 · '+book.issues.length+' 处未提取');
-    if(meta.source_kind==='PDF')make('p',gallery,'下方显示同页文字开头。页内图片位置请查阅原版 PDF。');
-    const reasons={not_embedded:'图片未嵌入，离线无法读取',image_too_large:'图片过大',unsupported_format:'不支持的图片格式',page_unavailable:'页面图片不可用',decode_error:'图片解码失败'};
+    make('p',gallery,T('Images: '+book.assets.length+' · References: '+book.figures.length+' · Filtered: '+book.filtered+' · Missing: '+book.issues.length,book.assets.length+' 张图片 · '+book.figures.length+' 处引用 · 已过滤 '+book.filtered+' 处小图 · '+book.issues.length+' 处未提取'));
+    if(meta.source_kind==='PDF')make('p',gallery,T('The text below starts at the top of the page. See the original PDF for the exact image position.','下方显示同页文字开头。页内图片位置请查阅原版 PDF。'));
+    const reasons={not_embedded:T('Image is not embedded','图片未嵌入，离线无法读取'),image_too_large:T('Image too large','图片过大'),unsupported_format:T('Unsupported image format','不支持的图片格式'),page_unavailable:T('Page image unavailable','页面图片不可用'),decode_error:T('Image decoding failed','图片解码失败')};
     const assets=new Map(book.assets.map(a=>[a.id,a]));
     const anchors=[...book.figures,...book.issues].sort((a,b)=>a.offset-b.offset);
     let drawn=0;
-    const more=make('button',gallery,'再看 30 处','mini');
+    const more=make('button',gallery,T('Show 30 more','再看 30 处'),'mini');
     function draw(){
       for(const f of anchors.slice(drawn,drawn+30)){
         const card=make('div',gallery,'','reference');
@@ -2268,12 +2336,12 @@ function addPreview(i,book,meta){
           if(!previewURLs.has(f.file))previewURLs.set(f.file,URL.createObjectURL(new Blob([book.files[f.file][0]],{type:asset.mime})));
           const img=make('img',card);
           img.loading='lazy';img.src=previewURLs.get(f.file);img.alt=Illustrated.titleOf(f);
-        }else make('small',card,reasons[f.reason]||'图片缺失','bad');
+        }else make('small',card,reasons[f.reason]||T('Missing image','图片缺失'),'bad');
         const d=make('div',card);
-        make('small',d,Illustrated.location(f)+(asset?' · '+asset.id+' · '+asset.width+' × '+asset.height:''));
-        make('h3',d,f.caption||f.alt||f.id||'未提取');
+        make('small',d,Illustrated.location(f,chinese)+(asset?' · '+asset.id+' · '+asset.width+' × '+asset.height:''));
+        make('h3',d,f.caption||f.alt||f.id||T('Unavailable','未提取'));
         const p=make('p',d,f.before);
-        make('em',p,f.page?'同页':'图');
+        make('em',p,f.page?T('Same page','同页'):T('Image','图'));
         p.append(document.createTextNode(f.after));
         drawn++;
       }
@@ -2298,13 +2366,20 @@ $('webdemo').onclick=()=>{
     return c.toDataURL();
   }
   const green=fabric('#165b50','#95bf9e'),orange=fabric('#bb5232','#ffbc79');
-  const doc='<!doctype html><html lang="zh"><title>工作室手记 · 两种斜纹</title><body><nav>工作室首页</nav><article>'+
+  const doc=!chinese?
+    '<!doctype html><html lang="en"><title>Studio notes · Two twills</title><body><nav>Studio home</nav><article>'+
+    '<h1>Swatch 01 · Pine green</h1><p>I want a dark coat. The weave should show up close and look solid green from a distance.</p>'+
+    '<figure><img src="'+green+'" alt="Pale green stripes on pine green"><figcaption>Pine green twill</figcaption></figure>'+
+    '<h2>Swatch 02 · Terracotta</h2><p>Try a fine gold thread at the cuffs.</p>'+
+    '<figure><img src="'+orange+'"><figcaption>Terracotta twill</figcaption></figure>'+
+    '<p>One more look at the first swatch.</p><img src="'+green+'" alt="Pine green again"><p>Pine green for the coat, terracotta for the lining.</p></article></body></html>':
+    '<!doctype html><html lang="zh"><title>工作室手记 · 两种斜纹</title><body><nav>工作室首页</nav><article>'+
     '<h1>试色 01　松绿</h1><p>我想用深色做外套，近看能看出织纹，远看尽量是一整片绿。</p>'+
     '<figure><img src="'+green+'" alt="绿底浅绿斜纹"><figcaption>松绿布样</figcaption></figure>'+
     '<h2>试色 02　陶橘</h2><p>把斜纹换成金色细线，放到袖口试试看。</p>'+
     '<figure><img src="'+orange+'"><figcaption>陶橘布样</figcaption></figure>'+
     '<p>再看看第一块。</p><img src="'+green+'" alt="回看第一块布料"><p>决定用松绿做外套，陶橘留给内衬。</p></article></body></html>';
-  add([new File([doc],'两种斜纹.html',{type:'text/html'})]);
+  add([new File([doc],T('Two twills.html','两种斜纹.html'),{type:'text/html'})]);
 };
 sync();
 </script>

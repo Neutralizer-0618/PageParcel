@@ -146,7 +146,7 @@ const WebBook=(()=>{
     const cache=new Map();
     for(const [i,{values,where}] of pictures.entries()){
       guard();
-      if(i%8===0){update(i/pictures.length,'提取网页图片 '+(i+1)+' / '+pictures.length);await pause()}
+      if(i%8===0){update(i/pictures.length,T('Extracting image ','提取网页图片 ')+(i+1)+' / '+pictures.length);await pause()}
       let stored,reason=values.length?'decode_error':'not_embedded',filtered=false;
       for(const url of values){
         if(/^data:image\/svg\+xml,/i.test(url)&&url.length<300&&/rect fill-opacity=.0./.test(url))continue;

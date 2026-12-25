@@ -33,6 +33,13 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     app.set_default_timeout(15000)
     app.on('pageerror', lambda e: errors.append(str(e)))
     app.goto(Path(__file__).with_name('PageParcel.html').resolve().as_uri())
+    assert app.locator('html').get_attribute('lang') == 'en'
+    assert app.locator('#language').inner_text() == '中文'
+    assert app.locator('#start').inner_text().strip() == 'Split and download ZIP'
+    app.click('#language')
+    assert app.locator('html').get_attribute('lang') == 'zh-Hans'
+    assert app.locator('#start').inner_text().strip() == '切分并下载 ZIP'
+    app.click('#language')
 
     def run(name):
         with app.expect_download() as dl:
@@ -79,7 +86,18 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     ])
     app.select_option('#limit', '0')
     app.fill('#custom', '1')
+    app.click('#language')
+    assert app.locator('#queue .row').count() == 3 and app.input_value('#custom') == '1'
+    app.click('#language')
     article, image_only, pages = run('mixed')
+    download_url = app.get_attribute('#again', 'href')
+    assert 'Jump to an image in context' in (article/'READ.html').read_text('utf-8')
+    app.click('#language')
+    assert app.get_attribute('#again', 'href') == download_url
+    assert '已打包' in app.inner_text('#status')
+    assert app.locator('.show-book').first.inner_text() == '查看图文'
+    app.click('#language')
+    assert app.locator('.show-book').first.inner_text() == 'Preview'
     data, text = verify(article)
     assert 'source_url' not in data and data['source_kind'] == 'SingleFile'
     assert 'DROP_NAV' not in text and 'injected' not in text and text.endswith('结束')
@@ -107,7 +125,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     app.locator('.toggle span').nth(1).click()
     plain = run('plain')
     assert len(plain) == 2 and not (plain[0] / 'IMAGES').exists()
+    assert 'Failed: 1' in app.locator('#status').inner_text()
+    app.click('#language')
     assert '1 份失败' in app.locator('#status').inner_text()
+    app.click('#clear')
+    app.locator('.toggle span').first.click()
+    app.click('#webdemo')
+    cn = run('chinese')[0]
+    assert '按图片跳到原文' in (cn/'READ.html').read_text('utf-8')
+    assert len(verify(cn)[0]['figures']) == 3
     app.goto((article / 'READ.html').as_uri())
     assert app.locator('script,iframe,object').count() == 0
     app.locator('nav a').nth(1).click()
