@@ -11,6 +11,10 @@ dialog.wide{width:min(765px,94%)}dialog .title{z-index:1;gap:12px}#dialogTitle{o
 
 #language{font-weight:600;color:var(--green);border:1px solid var(--rule);border-radius:9px;padding:6px 12px}
 #language:hover{background:var(--mint);text-decoration:none}
+#feedback{color:var(--green);text-decoration:none;gap:3px}
+#feedback:hover{text-decoration:underline}
+#feedback .ic{width:15px;height:15px}
+@media(max-width:360px){.bar .brand{font-size:19px}.bar .brand svg{width:25px}.bar .actions{gap:8px}}
 #drop.compact{flex-wrap:wrap}
 @media(max-width:920px){.toggle span{padding-inline:3px;font-size:13px}.actions{gap:12px}}
 @media(max-width:610px){.actions .badge{display:none}.brand{gap:5px}.bar{gap:4px}.actions{gap:10px}#language{padding:5px 8px}.bar .ic{display:none}.ghost{font-size:13px}.bar{height:auto;min-height:62px;flex-wrap:wrap}.row{flex-wrap:wrap}.row div{min-width:110px}}

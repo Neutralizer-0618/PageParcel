@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="x-dns-prefetch-control" content="off">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; connect-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; font-src data: blob:; form-action 'none'">
 <title data-zh="PageParcel 2.0 · 离线图文分卷">PageParcel 2.0 · Offline document splitter</title>
@@ -18,6 +19,10 @@ dialog.wide{width:min(765px,94%)}dialog .title{z-index:1;gap:12px}#dialogTitle{o
 
 #language{font-weight:600;color:var(--green);border:1px solid var(--rule);border-radius:9px;padding:6px 12px}
 #language:hover{background:var(--mint);text-decoration:none}
+#feedback{color:var(--green);text-decoration:none;gap:3px}
+#feedback:hover{text-decoration:underline}
+#feedback .ic{width:15px;height:15px}
+@media(max-width:360px){.bar .brand{font-size:19px}.bar .brand svg{width:25px}.bar .actions{gap:8px}}
 #drop.compact{flex-wrap:wrap}
 @media(max-width:920px){.toggle span{padding-inline:3px;font-size:13px}.actions{gap:12px}}
 @media(max-width:610px){.actions .badge{display:none}.brand{gap:5px}.bar{gap:4px}.actions{gap:10px}#language{padding:5px 8px}.bar .ic{display:none}.ghost{font-size:13px}.bar{height:auto;min-height:62px;flex-wrap:wrap}.row{flex-wrap:wrap}.row div{min-width:110px}}
@@ -31,7 +36,13 @@ dialog.wide{width:min(765px,94%)}dialog .title{z-index:1;gap:12px}#dialogTitle{o
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 </defs></svg>
-<nav><div class="wrap bar"><div class="brand"><svg width="34" height="34"><use href="#book"/></svg>PageParcel</div><div class="actions"><span class="badge"><i></i><span data-zh="离线可用">Works offline</span></span><button type="button" id="language" class="ghost" lang="zh-Hans" aria-label="Switch to Chinese">中文</button><button class="ghost" id="helpBtn"><svg class="ic"><use href="#help"/></svg><span data-zh="使用说明">Help</span></button></div></div></nav>
+<nav><div class="wrap bar"><div class="brand"><svg width="34" height="34"><use href="#book"/></svg>PageParcel</div>
+<div class="actions">
+<span class="badge"><i></i><span data-zh="离线可用">Works offline</span></span>
+<button type="button" id="language" class="ghost" lang="zh-Hans" aria-label="Switch to Chinese">中文</button>
+<button class="ghost" id="helpBtn"><svg class="ic"><use href="#help"/></svg><span data-zh="使用说明">Help</span></button>
+<a id="feedback" class="ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSdrw2TUuxfJl4pZ7hjx17J7G0UuLERHxyn4YRcWcM23tD3BMw/viewform?usp=pp_url&amp;entry.116500054=PageParcel&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-describedby="feedbackInfo"><span data-zh="反馈">Feedback</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+</div></div></nav>
 <main class="wrap">
 <header>
 <div><div class="kicker" data-zh="本地文档工具　 /　 2.0">LOCAL DOCUMENT TOOLS   /   2.0</div><h1 data-zh="网页与 PDF 图文分卷">Split web pages and PDFs</h1><p data-zh="保留正文、图片和它们的对应位置，打包成一个 ZIP。">Save text and images together in one ZIP, with links to each image in context.</p></div>
@@ -110,6 +121,8 @@ dialog.wide{width:min(765px,94%)}dialog .title{z-index:1;gap:12px}#dialogTitle{o
 <p data-zh="「原版 PDF」按页数拆分，无需识别文字。加密、受保护或损坏的文件可能无法处理。大书、复杂图像可能耗尽浏览器内存，请尽量分批。下载后先检查 ZIP。原文件与压缩包请自行妥善保存。">Choose PDF to copy pages without OCR. Encrypted, protected, or damaged files may fail. If memory runs low, work in smaller batches. Check the ZIP before relying on it and keep the originals.</p>
 <h3 data-zh="本地运行">Work offline</h3>
 <p data-zh="保存 HTML 后用新版桌面浏览器打开。程序只在本地运行，不向外部服务发出请求。ZIP 没有加密，包含文件名和提取的正文。浏览器的下载目录、同步或备份由你的设备设置决定。清空列表会释放当前结果，已下载的文件会保留。">Open the downloaded HTML in a recent desktop browser. Processing stays on your device. ZIP files are unencrypted and include file names and extracted text. Your device controls downloads, sync, and backups. Clearing the list releases current results and leaves downloaded files intact.</p>
+<h3 data-zh="私密反馈">Private feedback</h3>
+<p id="feedbackInfo" data-zh="点击顶部的「反馈」会在新标签页打开 英文 Google 表单，需要联网，可以用中文填写。其他访客看不到你的回复。PageParcel 不会附带文件、文件名或提取的内容。">Feedback opens Google Forms in a new tab and requires an internet connection. Other visitors cannot see your response. PageParcel sends no files, file names, or extracted content.</p>
 </div>
 <pre id="notices" hidden>=== pdfjs-dist / LICENSE ===
 

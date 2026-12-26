@@ -2,7 +2,7 @@
 
 [English](README.md) · **简体中文**
 
-[下载单文件 PageParcel.html](https://github.com/Neutralizer-0618/PageParcel/raw/refs/heads/main/PageParcel.html) · [查看源码](https://github.com/Neutralizer-0618/PageParcel)
+[下载单文件 PageParcel.html](https://github.com/Neutralizer-0618/PageParcel/raw/refs/heads/main/PageParcel.html) · [查看源码](https://github.com/Neutralizer-0618/PageParcel) · [提交私密反馈](https://docs.google.com/forms/d/e/1FAIpQLSdrw2TUuxfJl4pZ7hjx17J7G0UuLERHxyn4YRcWcM23tD3BMw/viewform?usp=pp_url&entry.116500054=PageParcel&hl=en)
 
 用浏览器离线整理网页、PDF、台本和字幕。把 SingleFile 保存的网页拖进来，导出有正文、原图和位置索引的 ZIP。每张重复图片在同一份文档内只保存一次，正文里每次出现的位置分别保留。
 
@@ -67,6 +67,8 @@ TXT 和图文包均按 UTF-8 字节数限制每份 **TXT** 大小，默认 12 Ki
 每个引用都满足 `offset = 对应卷.start + part_offset`。调取图片时用 `figure.image_id` 查 `images[].id`，或直接用 `figure.file` 读取文档目录中的本地图片。用索引前请检查路径和文件是否存在。
 
 ## 使用边界
+
+点击顶部的 **反馈** 会在新标签页打开 Google 表单，需要联网。表单为英文，可以用中文填写。其他访客看不到你的回复。PageParcel 不会向表单发送文档、文件名或提取的内容。文档处理仍可离线进行。
 
 - 扫描页自动识别使用内置的简体中文和英文 OCR。自动模式检查字数很少、文字提取异常或含乱码标记的页面。有文字层的图文混排页可能漏掉图内文字，可选「全部页面使用 OCR」。清晰的电子版优先用「仅提取现有文字」。
 - 文字提取可能出现错字、分栏或并列对白顺序问题。抽查书首、书中、书尾和分卷接缝。要看原图、表格和排版，可以额外导出一套 PDF。

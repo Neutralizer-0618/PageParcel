@@ -35,9 +35,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     app.goto(Path(__file__).with_name('PageParcel.html').resolve().as_uri())
     assert app.locator('html').get_attribute('lang') == 'en'
     assert app.locator('#language').inner_text() == '中文'
+    feedback = app.locator('#feedback')
+    feedback_url = feedback.get_attribute('href')
+    assert feedback_url.startswith('https://') and feedback.inner_text().strip() == 'Feedback'
+    assert feedback.get_attribute('target') == '_blank'
+    assert {'noopener', 'noreferrer'} <= set(feedback.get_attribute('rel').split())
     assert app.locator('#start').inner_text().strip() == 'Split and download ZIP'
     app.click('#language')
     assert app.locator('html').get_attribute('lang') == 'zh-Hans'
+    assert feedback.inner_text().strip() == '反馈'
     assert app.locator('#start').inner_text().strip() == '切分并下载 ZIP'
     app.click('#language')
 
@@ -94,6 +100,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert 'Jump to an image in context' in (article/'READ.html').read_text('utf-8')
     app.click('#language')
     assert app.get_attribute('#again', 'href') == download_url
+    assert feedback.get_attribute('href') == feedback_url
     assert '已打包' in app.inner_text('#status')
     assert app.locator('.show-book').first.inner_text() == '查看图文'
     app.click('#language')

@@ -1,6 +1,6 @@
 # PageParcel 2.0
 
-**English** · [简体中文](README.zh-CN.md) · [Download PageParcel.html](https://github.com/Neutralizer-0618/PageParcel/raw/refs/heads/main/PageParcel.html)
+**English** · [简体中文](README.zh-CN.md) · [Download PageParcel.html](https://github.com/Neutralizer-0618/PageParcel/raw/refs/heads/main/PageParcel.html) · [Send private feedback](https://docs.google.com/forms/d/e/1FAIpQLSdrw2TUuxfJl4pZ7hjx17J7G0UuLERHxyn4YRcWcM23tD3BMw/viewform?usp=pp_url&entry.116500054=PageParcel&hl=en)
 
 Turn a saved web page or a long PDF into a collection you can read offline. PageParcel keeps each image linked to the text around it. When the same image appears three times, the ZIP stores one copy and remembers all three locations.
 
@@ -76,6 +76,8 @@ Use `mode` to select the text directory. Offsets count Unicode code points from 
 For each reference, `offset = part.start + part_offset`. Match `figure.image_id` to `images[].id` or use `figure.file` relative to the document folder.
 
 ## Local files and privacy
+
+The optional **Feedback** link opens Google Forms in a new tab. This requires an internet connection. Other visitors cannot see your responses. PageParcel sends no documents, file names, or extracted content to the form.
 
 The tool runs without a network connection. ZIPs are unencrypted and may include file names, document text, and image metadata. Source URLs are omitted by default. If enabled, URL paths can contain personal information even after credentials, queries, and fragments are removed. Closing the page clears the current session. Downloaded files remain on your device.
 
